@@ -1,0 +1,25 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/widget_service?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: widget_user
+    password: widget_pass
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  mvc:
+    charset: UTF-8
+  web:
+    resources:
+      charset: UTF-8
