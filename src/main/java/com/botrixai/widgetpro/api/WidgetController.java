@@ -22,8 +22,10 @@ public class WidgetController {
             @RequestBody @Valid CreateWidgetRequest req,
             HttpServletRequest http
     ) {
+        // Build the base URL dynamically from request context
         String baseUrl = http.getScheme() + "://" + http.getServerName()
                 + ((http.getServerPort() == 80 || http.getServerPort() == 443) ? "" : ":" + http.getServerPort());
+
         return service.create(req, baseUrl);
     }
 }

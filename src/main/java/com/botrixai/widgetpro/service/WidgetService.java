@@ -25,15 +25,18 @@ public class WidgetService {
             WidgetEntity e = new WidgetEntity();
             e.setOwnerId(req.ownerId());
             e.setPlatform(req.platform());
+            e.setStatus(WidgetStatus.PUBLISHED); // ✅ AUTO-PUBLISH
             e.setIconConfigJson(objectMapper.writeValueAsString(req.iconConfig()));
             e.setWidgetConfigJson(objectMapper.writeValueAsString(req.widgetConfig()));
             e = repo.save(e);
 
+            // ✅ Using /api/public/widgets/{id} via embed/widget.js loader
             String script = """
                 <script src="%s/embed/widget.js" data-widget-id="%s" async></script>
                 """.formatted(baseUrl, e.getId()).trim();
 
             return new EmbedCodeResponse(e.getId(), script);
+
         } catch (Exception ex) {
             throw new RuntimeException("Failed to create widget", ex);
         }
