@@ -14,26 +14,13 @@ public class CorsConfig {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
 
-                // Allow embed script and styles from anywhere
-                registry.addMapping("/embed/**")
-                        .allowedOrigins("*")
-                        .allowedMethods("GET")
-                        .allowedHeaders("*");
-
-                // Public API - also accessible everywhere
-                registry.addMapping("/api/public/widgets/**")
-                        .allowedOrigins("*")
-                        .allowedMethods("GET")
-                        .allowedHeaders("*");
-
-                // Secure API - only for your dashboard/frontend
-                registry.addMapping("/api/widgets/**")
-                        .allowedOrigins("http://localhost:5173")
-                        .allowedMethods("POST", "GET", "PUT", "DELETE")
-                        .allowedHeaders("*")
-                        .allowCredentials(true);
+                // Allow every path (API, embed, etc.)
+                registry.addMapping("/**")
+                        .allowedOrigins("*") // allow all origins (any device, any URL)
+                        .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH")
+                        .allowedHeaders("*") // allow all headers
+                        .allowCredentials(false); // set to true only if specific origins are used
             }
         };
     }
 }
-
